@@ -194,7 +194,7 @@ def parse_option():
     parser.add_argument('--model', type=str, default='llama', help='model name')
     parser.add_argument('--setting', type=str, default='single',
         help='four setting: single, multi_react_exec, multi_row_exec, multi_row_react_exec')
-    parser.add_argument('--dataset', type=str, default="all_data_912", help='dataset name')
+    parser.add_argument('--dataset', type=str, default="all_data_912_v0.1", help='dataset name')
 
     opt = parser.parse_args()
 
@@ -211,8 +211,7 @@ def evaluation(opt):
         test_case_results = []
         for test_case_idx in range(3):
             gt_path = f"{dataset_path}/spreadsheet/{data['id']}/{test_case_idx + 1}_{data['id']}_answer.xlsx"
-            proc_path = f"{dataset_path}/spreadsheet/{data['id']}/{test_case_idx + 1}_{data['id']}_input.xlsx"
-            # proc_path = f"{dataset_path}/outputs/{opt.setting}_{opt.model}/{test_case_idx + 1}_{data['id']}_output.xlsx"
+            proc_path = f"{dataset_path}/outputs/{opt.setting}_{opt.model}/{test_case_idx + 1}_{data['id']}_output.xlsx"
             try:
                 result, _ = compare_workbooks(gt_path, proc_path, data['instruction_type'], data['answer_position'])
             except:
@@ -228,6 +227,7 @@ def evaluation(opt):
             'hard_restriction': hard_restriction,
         })
     
+    os.makedirs('../outputs', exist_ok=True)
     with open(f'../outputs/eval_{opt.setting}_{opt.model}.json', 'w') as fp:
         json.dump(eval_results, fp, indent=4)
 

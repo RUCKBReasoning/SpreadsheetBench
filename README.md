@@ -126,7 +126,7 @@ bash scripts/inference_multiple_row_react_exec.sh
 ```
 
 You need to modify the model, api_key, and base_url parameters in the scripts.
-The code solution are saved in the ```inference/output``` folder and the result spreadsheet files are saved in the ```data/sample_data_200/outputs``` folder.
+Inference saves conversation records in `data/<dataset>/outputs/` and generated workbooks in `data/<dataset>/outputs/<setting>_<model>/`.
 
 ## Evaluation
 
@@ -148,7 +148,7 @@ cd evaluation
 bash scripts/evaluation.sh
 ```
 
-You need to modify the setting (single, multi_react_exec, multi_row_exec, or multi_row_react_exec) and model parameters in evaluation.sh.
+Set the dataset, setting (`single`, `multi_react_exec`, `multi_row_exec`, or `multi_row_react_exec`), and model in `evaluation.sh` to match the inference run.
 
 ## Acknowledge
 
