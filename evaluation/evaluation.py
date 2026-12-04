@@ -20,7 +20,8 @@ def transform_value(v):
         v = round(float(v), 2)
     elif isinstance(v, datetime.time):
         v = str(v)[:-3]
-    elif isinstance(v, datetime.datetime):
+    elif isinstance(v, datetime.datetime) and v.time() == datetime.time.min:
+        # A date with no time component can also be written as an Excel day number.
         v = round(datetime_to_float(v), 0)
     elif isinstance(v, str):
         try:
