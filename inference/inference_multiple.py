@@ -40,7 +40,7 @@ def gen_solution(opt):
         os.chmod(output_file_path, 0o777)
 
     # check if output file folder of the model exists
-    output_file_path = f'{output_file_path}/single_{opt.model}'
+    output_file_path = f'{output_file_path}/multi_{opt.setting}_{opt.model}'
     if not os.path.exists(output_file_path):
         os.makedirs(output_file_path)
         os.chmod(output_file_path, 0o777)
@@ -107,7 +107,7 @@ def gen_solution(opt):
             'conversation': messages,
             'solution': extract_code(response)
         }
-        with open(f'outputs/conv_multi_{opt.setting}_{opt.model}.jsonl', 'a+') as fp:
+        with open(f'{dataset_path}/outputs/conv_multi_{opt.setting}_{opt.model}.jsonl', 'a+') as fp:
             fp.write(json.dumps(conv_result, ensure_ascii=False) + '\n')
 
 

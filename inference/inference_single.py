@@ -90,7 +90,7 @@ def gen_solution(opt):
             }
             with open(f'log/single_{opt.model}.jsonl', 'a+') as f:
                 f.write(json.dumps(data, ensure_ascii=False) + '\n')
-        with open(f'outputs/conv_single_{opt.model}.jsonl', 'a+') as fp:
+        with open(f'{dataset_path}/outputs/conv_single_{opt.model}.jsonl', 'a+') as fp:
             fp.write(json.dumps(conv_result, ensure_ascii=False) + '\n')
 
 
